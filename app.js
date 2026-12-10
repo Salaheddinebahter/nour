@@ -781,7 +781,7 @@
   /* ---------------- about ---------------- */
   function screenAbout() {
     $view.innerHTML = '<div class="page-head"><div><h1>حول التطبيق</h1>' +
-      '<div class="sub">نور — رفيق المسلم · الإصدار 1.1</div></div></div>' +
+      '<div class="sub">نور — رفيق المسلم · الإصدار 1.2</div></div></div>' +
       '<div class="card"><div class="owner">' +
       '<img src="owner.jpg" alt="صاحب التطبيق">' +
       '<div><div style="font-size:17px;font-weight:700">صلاح الدين بحتر</div>' +
@@ -795,7 +795,7 @@
       '</div></div>' +
       '<div class="card apk-link-card"><h3 style="margin-bottom:10px">تحميل التطبيق</h3>' +
       '<div class="small muted" style="margin-bottom:12px">على أندرويد: نزّل ملف التطبيق وثبّته، ثم يعمل دون إنترنت. وعلى الآيفون: افتح هذه الصفحة من Safari ثم أضفها إلى الشاشة الرئيسية.</div>' +
-      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.1.apk" download>تحميل nour-1.1.apk — 3 ميغابايت</a>' +
+      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.2.apk" download>تحميل nour-1.2.apk — 3 ميغابايت</a>' +
       '</div>' +
       '<div class="card"><h3 style="margin-bottom:10px">ملاحظات</h3>' +
       '<div class="small muted" style="line-height:1.9">' +
