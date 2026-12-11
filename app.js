@@ -783,9 +783,9 @@
   /* ---------------- about ---------------- */
   function screenAbout() {
     $view.innerHTML = '<div class="page-head"><div><h1>حول التطبيق</h1>' +
-      '<div class="sub">نور — رفيق المسلم · الإصدار 1.3</div></div></div>' +
+      '<div class="sub">نور — رفيق المسلم · الإصدار 1.4</div></div></div>' +
       '<div class="card"><div class="owner">' +
-      '<img src="owner.jpg?v=7" alt="صاحب التطبيق">' +
+      '<img src="owner.jpg?v=8" alt="صاحب التطبيق">' +
       '<div><div style="font-size:17px;font-weight:700">صلاح الدين بحتر</div>' +
       '<div class="small muted" style="margin-top:4px">صاحب هذا التطبيق. صُنع خصيصًا له.</div></div></div></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">مصادر المحتوى</h3>' +
@@ -797,7 +797,7 @@
       '</div></div>' +
       '<div class="card apk-link-card"><h3 style="margin-bottom:10px">تحميل التطبيق</h3>' +
       '<div class="small muted" style="margin-bottom:12px">على أندرويد: نزّل ملف التطبيق وثبّته، ثم يعمل دون إنترنت. وعلى الآيفون: افتح هذه الصفحة من Safari ثم أضفها إلى الشاشة الرئيسية.</div>' +
-      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.3.apk" download>تحميل nour-1.3.apk — 7.7 ميغابايت</a>' +
+      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.4.apk" download>تحميل nour-1.4.apk — 2.7 ميغابايت</a>' +
       '</div>' +
       '<div class="card"><h3 style="margin-bottom:10px">ملاحظات</h3>' +
       '<div class="small muted" style="line-height:1.9">' +
@@ -806,18 +806,24 @@
       '<div>• الأحاديث والأذكار من موسوعة الحديث النبوي الشريف (HadeethEnc.com) وتُنسب إليها؛ النصوص محفوظة كما وردت، والدرجة والتخريج كما في الموسوعة.</div>' +
       '<div>• يعمل التطبيق دون إنترنت بعد التثبيت.</div>' +
       '</div></div>' +
-      '<div class="card"><h3 style="margin-bottom:10px">الخصوصية والإعلانات</h3>' +
+      '<div class="card"><h3 style="margin-bottom:10px">الخصوصية</h3>' +
       '<div class="small muted" style="line-height:1.9">' +
-      '<div>• التطبيق مجاني، ويُدعم بإعلانات من Google AdMob.</div>' +
-      '<div>• لا نجمع بياناتك الشخصية ولا نطلب حسابًا. قد تستعمل إعلانات Google معرّف الإعلان في الجهاز لاختيار الإعلان المناسب.</div>' +
-      '<div>• لا إعلانات داخل شاشة قراءة الحديث، ولا تُحجب أي ميزة مقابل مشاهدة إعلان.</div>' +
+      (adsEnabled
+        ? '<div>• التطبيق مجاني، ويُدعم بإعلانات من Google AdMob.</div>' +
+          '<div>• لا نجمع بياناتك الشخصية ولا نطلب حسابًا. قد تستعمل إعلانات Google معرّف الإعلان في الجهاز لاختيار الإعلان المناسب.</div>' +
+          '<div>• لا إعلانات داخل شاشة قراءة الحديث، ولا تُحجب أي ميزة مقابل مشاهدة إعلان.</div>'
+        : '<div>• لا يجمع التطبيق أي بيانات شخصية، ولا يطلب حسابًا ولا تسجيلًا.</div>' +
+          '<div>• لا يعرض هذا الإصدار أي إعلانات.</div>' +
+          '<div>• مدينتك وعداداتك محفوظة على جهازك فقط.</div>') +
       '</div>' +
       '<a class="btn ghost block" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="privacy.html">سياسة الخصوصية</a></div>' +
-      '<p class="small muted center">تطبيق مجاني مدعوم بالإعلانات.</p>';
+      '<p class="small muted center">' + (adsEnabled ? 'تطبيق مجاني مدعوم بالإعلانات.' : 'تطبيق مجاني دون إعلانات.') + '</p>';
   }
 
   /* ---------------- ads (Android build only; the web build has no bridge) ---------------- */
   var adState = { lastInterstitial: 0 };
+  /* true only in the Android build that actually ships the ads SDK */
+  var adsEnabled = !!(window.Android && Android.setBanner);
 
   function adsBanner(on) {
     try {
