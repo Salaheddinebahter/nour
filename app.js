@@ -783,7 +783,7 @@
     $view.innerHTML = '<div class="page-head"><div><h1>حول التطبيق</h1>' +
       '<div class="sub">نور — رفيق المسلم · الإصدار 1.6</div></div></div>' +
       '<div class="card"><div class="owner">' +
-      '<img src="owner.jpg?v=12" alt="صاحب التطبيق">' +
+      '<img src="owner.jpg?v=13" alt="صاحب التطبيق">' +
       '<div><div style="font-size:17px;font-weight:700">صلاح الدين بحتر</div>' +
       '<div class="small muted" style="margin-top:4px">صاحب هذا التطبيق. صُنع خصيصًا له.</div></div></div></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">مصادر المحتوى</h3>' +
@@ -795,8 +795,8 @@
       '</div></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">التواصل</h3>' +
       '<div class="small" style="line-height:2">' +
-      '<div>البريد: <a href="mailto:bahtar8080@gmail.com">bahtar8080@gmail.com</a></div>' +
-      '<div>إنستغرام: <a href="https://instagram.com/salah___eddine_b" target="_blank" rel="noopener">@salah___eddine_b</a></div>' +
+      '<div>البريد: <a href="mailto:bahtar8080@gmail.com" style="color:#f0d98a">bahtar8080@gmail.com</a></div>' +
+      '<div>إنستغرام: <a href="https://instagram.com/salah___eddine_b" target="_blank" rel="noopener" style="color:#f0d98a">@salah___eddine_b</a></div>' +
       '</div></div>' +
       '<div class="card apk-link-card"><h3 style="margin-bottom:10px">تحميل التطبيق</h3>' +
       '<div class="small muted" style="margin-bottom:12px">على أندرويد: نزّل ملف التطبيق وثبّته، ثم يعمل دون إنترنت. وعلى الآيفون: افتح هذه الصفحة من Safari ثم أضفها إلى الشاشة الرئيسية.</div>' +
