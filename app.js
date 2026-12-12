@@ -807,9 +807,9 @@
       '<div class="card"><h3 style="margin-bottom:10px">الخصوصية</h3>' +
       '<div class="small muted" style="line-height:1.9">' +
       (adsEnabled
-        ? '<div>• التطبيق مجاني، ويُدعم بإعلانات من Google AdMob.</div>' +
+        ? '<div>• التطبيق مجاني، ويُدعم بإعلان واحد أسفل شاشة مواقيت الصلاة (Google AdMob).</div>' +
           '<div>• لا نجمع بياناتك الشخصية ولا نطلب حسابًا. قد تستعمل إعلانات Google معرّف الإعلان في الجهاز لاختيار الإعلان المناسب.</div>' +
-          '<div>• لا إعلانات داخل شاشة قراءة الحديث، ولا تُحجب أي ميزة مقابل مشاهدة إعلان.</div>'
+          '<div>• لا إعلانات في شاشة الحديث ولا في بقية الشاشات، ولا تُحجب أي ميزة مقابل مشاهدة إعلان.</div>'
         : '<div>• لا يجمع التطبيق أي بيانات شخصية، ولا يطلب حسابًا ولا تسجيلًا.</div>' +
           '<div>• لا يعرض هذا الإصدار أي إعلانات.</div>' +
           '<div>• مدينتك وعداداتك محفوظة على جهازك فقط.</div>') +
@@ -820,7 +820,9 @@
 
   /* ---------------- ads (Android build only; the web build has no bridge) ---------------- */
   /* true only in the Android build that actually ships the ads SDK */
-  var adsEnabled = !!(window.Android && Android.setBanner);
+  /* The published app has a banner, so the site and the ads APK say so; only a
+     build that has an Android bridge without the ads one (the ad-free 1.4) says no. */
+  var adsEnabled = !(window.Android && !Android.setBanner);
 
   function adsBanner(on) {
     try {
