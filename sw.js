@@ -1,7 +1,7 @@
 /* نور — offline cache (used only by the hosted web version) */
-var CACHE = 'nour-v9';
-var SHELL = ['index.html', 'app.css?v=8', 'app.js?v=8', 'prayer.js?v=8', 'manifest.json',
-  'icon-192.png', 'icon-512.png', 'owner.jpg?v=8'];
+var CACHE = 'nour-v10';
+var SHELL = ['index.html', 'app.css?v=9', 'app.js?v=9', 'prayer.js?v=9', 'manifest.json',
+  'icon-192.png', 'icon-512.png', 'owner.jpg?v=9'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
