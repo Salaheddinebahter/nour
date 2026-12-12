@@ -793,6 +793,11 @@
       '<div>• الأذكار: 91 ذكرًا من أبواب الأذكار في الموسوعة نفسها، مع تخريج كل ذكر</div>' +
       '<div>• مواقيت الصلاة: حساب فلكي (طريقة وزارة الأوقاف المغربية: الفجر 19°، العشاء 17°)</div>' +
       '</div></div>' +
+      '<div class="card"><h3 style="margin-bottom:10px">التواصل</h3>' +
+      '<div class="small" style="line-height:2">' +
+      '<div>البريد: <a href="mailto:bahtar8080@gmail.com">bahtar8080@gmail.com</a></div>' +
+      '<div>إنستغرام: <a href="https://instagram.com/salah___eddine_b" target="_blank" rel="noopener">@salah___eddine_b</a></div>' +
+      '</div></div>' +
       '<div class="card apk-link-card"><h3 style="margin-bottom:10px">تحميل التطبيق</h3>' +
       '<div class="small muted" style="margin-bottom:12px">على أندرويد: نزّل ملف التطبيق وثبّته، ثم يعمل دون إنترنت. وعلى الآيفون: افتح هذه الصفحة من Safari ثم أضفها إلى الشاشة الرئيسية.</div>' +
       '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.6.apk" download>تحميل nour-1.6.apk — 7.7 ميغابايت</a>' +
