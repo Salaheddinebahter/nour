@@ -781,9 +781,9 @@
   /* ---------------- about ---------------- */
   function screenAbout() {
     $view.innerHTML = '<div class="page-head"><div><h1>حول التطبيق</h1>' +
-      '<div class="sub">نور — رفيق المسلم · الإصدار 1.5</div></div></div>' +
+      '<div class="sub">نور — رفيق المسلم · الإصدار 1.6</div></div></div>' +
       '<div class="card"><div class="owner">' +
-      '<img src="owner.jpg?v=10" alt="صاحب التطبيق">' +
+      '<img src="owner.jpg?v=11" alt="صاحب التطبيق">' +
       '<div><div style="font-size:17px;font-weight:700">صلاح الدين بحتر</div>' +
       '<div class="small muted" style="margin-top:4px">صاحب هذا التطبيق. صُنع خصيصًا له.</div></div></div></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">مصادر المحتوى</h3>' +
@@ -795,7 +795,7 @@
       '</div></div>' +
       '<div class="card apk-link-card"><h3 style="margin-bottom:10px">تحميل التطبيق</h3>' +
       '<div class="small muted" style="margin-bottom:12px">على أندرويد: نزّل ملف التطبيق وثبّته، ثم يعمل دون إنترنت. وعلى الآيفون: افتح هذه الصفحة من Safari ثم أضفها إلى الشاشة الرئيسية.</div>' +
-      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.5.apk" download>تحميل nour-1.5.apk — 7.7 ميغابايت</a>' +
+      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.6.apk" download>تحميل nour-1.6.apk — 7.7 ميغابايت</a>' +
       '</div>' +
       '<div class="card"><h3 style="margin-bottom:10px">ملاحظات</h3>' +
       '<div class="small muted" style="line-height:1.9">' +
@@ -807,9 +807,9 @@
       '<div class="card"><h3 style="margin-bottom:10px">الخصوصية</h3>' +
       '<div class="small muted" style="line-height:1.9">' +
       (adsEnabled
-        ? '<div>• التطبيق مجاني، ويُدعم بإعلان واحد أسفل شاشة مواقيت الصلاة (Google AdMob).</div>' +
+        ? '<div>• التطبيق مجاني، ويُدعم بلافتة إعلانية واحدة أسفل المحتوى في كل الشاشات ما عدا شاشة القرآن الكريم (Google AdMob).</div>' +
           '<div>• لا نجمع بياناتك الشخصية ولا نطلب حسابًا. قد تستعمل إعلانات Google معرّف الإعلان في الجهاز لاختيار الإعلان المناسب.</div>' +
-          '<div>• لا إعلانات في شاشة الحديث ولا في بقية الشاشات، ولا تُحجب أي ميزة مقابل مشاهدة إعلان.</div>'
+          '<div>• لا إعلانات بينية ولا إعلانات في شاشة القرآن، ولا تُحجب أي ميزة مقابل مشاهدة إعلان.</div>'
         : '<div>• لا يجمع التطبيق أي بيانات شخصية، ولا يطلب حسابًا ولا تسجيلًا.</div>' +
           '<div>• لا يعرض هذا الإصدار أي إعلانات.</div>' +
           '<div>• مدينتك وعداداتك محفوظة على جهازك فقط.</div>') +
@@ -832,7 +832,7 @@
 
   /* ---------------- router ---------------- */
   function render() {
-    adsBanner(state.tab === 'prayer');
+    adsBanner(state.tab !== 'quran');
     document.querySelectorAll('.tab').forEach(function (t) {
       t.classList.toggle('active', t.getAttribute('data-tab') === state.tab);
     });
