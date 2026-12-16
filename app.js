@@ -183,6 +183,24 @@
       '<option value="2"' + (state.asr === 2 ? ' selected' : '') + '>الحنفي</option></select></div>' +
       '<div class="settings-row"><span>الموقع</span><button class="btn ghost" id="btn-loc">تغيير</button></div>' +
       '</div>' +
+      '<div class="card tight" id="adhan-card">' +
+      '<div class="settings-row"><span>تنبيهات الأذان</span>' +
+      '<label class="switch"><input type="checkbox" id="adhan-on"' + (adhan.enabled ? ' checked' : '') + '></label></div>' +
+      '<div class="settings-row"><span>صوت الأذان</span>' +
+      '<label class="switch"><input type="checkbox" id="adhan-sound"' + (adhan.sound ? ' checked' : '') + '></label></div>' +
+      '<div class="adh-prayers" id="adhan-prayers">' +
+      ['fajr','dhuhr','asr','maghrib','isha'].map(function (k) {
+        return '<button class="mini-btn' + (adhan.prayers[k] ? ' on' : '') + '" data-p="' + k + '">' + AR_PRAYER[k] + '</button>';
+      }).join('') +
+      '</div>' +
+      '<div class="settings-row"><span>تنبيه قبل الوقت</span><select id="adhan-pre">' +
+      [0,5,10,15].map(function (m) { return '<option value="' + m + '"' + (adhan.preMinutes === m ? ' selected' : '') + '>' + (m === 0 ? 'في الوقت' : m + ' دقيقة') + '</option>'; }).join('') +
+      '</select></div>' +
+      (adhanState.canNotify === false ? '<p class="small muted">الإشعارات موقوفة لهذا التطبيق. <button class="mini-btn" id="adhan-allow">تفعيل</button></p>' : '') +
+      (adhanState.exactAllowed === false ? '<p class="small muted">التنبيه الدقيق غير مسموح؛ قد يتأخر التنبيه دقائق. <button class="mini-btn" id="adhan-exact">السماح</button></p>' : '') +
+      '<p class="small muted">تنبيه محلي على الجهاز فقط، لا يُرسل إلى أي مكان. على بعض الهواتف يلزم السماح بالعمل في الخلفية.</p>' +
+      '<button class="mini-btn" id="adhan-test">تجربة التنبيه</button>' +
+      '</div>' +
       '<p class="small muted center">المواقيت محسوبة فلكيًا حسب إحداثيات الموقع. تحقق من مسجدك عند الشك.</p>';
 
     $view.innerHTML = h;
@@ -194,6 +212,7 @@
       state.asr = parseInt(e.target.value, 10); LS.set('nour.asr', state.asr); render();
     });
     document.getElementById('btn-loc').addEventListener('click', openLocationSheet);
+    wireAdhanCard();
   }
 
   function openLocationSheet() {
@@ -781,9 +800,9 @@
   /* ---------------- about ---------------- */
   function screenAbout() {
     $view.innerHTML = '<div class="page-head"><div><h1>حول التطبيق</h1>' +
-      '<div class="sub">نور — رفيق المسلم · الإصدار 1.6</div></div></div>' +
+      '<div class="sub">نور — رفيق المسلم · الإصدار 1.7</div></div></div>' +
       '<div class="card"><div class="owner">' +
-      '<img src="owner.jpg?v=13" alt="صاحب التطبيق">' +
+      '<img src="owner.jpg?v=14" alt="صاحب التطبيق">' +
       '<div><div style="font-size:17px;font-weight:700">صلاح الدين بحتر</div>' +
       '<div class="small muted" style="margin-top:4px">صاحب هذا التطبيق. صُنع خصيصًا له.</div></div></div></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">مصادر المحتوى</h3>' +
@@ -792,6 +811,7 @@
       '<div>• الأحاديث: 3574 حديثًا من موسوعة الحديث النبوي الشريف (HadeethEnc.com)، مع درجة الحديث وتخريجه وشرحه</div>' +
       '<div>• الأذكار: 91 ذكرًا من أبواب الأذكار في الموسوعة نفسها، مع تخريج كل ذكر</div>' +
       '<div>• مواقيت الصلاة: حساب فلكي (طريقة وزارة الأوقاف المغربية: الفجر 19°، العشاء 17°)</div>' +
+      '<div>• صوت الأذان: تسجيل أمام مسجد الحسن الثاني بالدار البيضاء، للمصوّر Fraguando، برخصة CC BY-SA 4.0 عبر ويكيميديا كومنز (مقصوص ومحوَّل إلى OGG)</div>' +
       '</div></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">التواصل</h3>' +
       '<div class="small" style="line-height:2">' +
@@ -800,7 +820,7 @@
       '</div></div>' +
       '<div class="card apk-link-card"><h3 style="margin-bottom:10px">تحميل التطبيق</h3>' +
       '<div class="small muted" style="margin-bottom:12px">على أندرويد: نزّل ملف التطبيق وثبّته، ثم يعمل دون إنترنت. وعلى الآيفون: افتح هذه الصفحة من Safari ثم أضفها إلى الشاشة الرئيسية.</div>' +
-      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.6.apk" download>تحميل nour-1.6.apk — 7.7 ميغابايت</a>' +
+      '<a class="btn gold block" style="display:block;text-decoration:none;padding:14px;text-align:center" href="nour-1.7.apk" download>تحميل nour-1.7.apk — 7.7 ميغابايت</a>' +
       '</div>' +
       '<div class="card"><h3 style="margin-bottom:10px">ملاحظات</h3>' +
       '<div class="small muted" style="line-height:1.9">' +
@@ -833,6 +853,73 @@
     try {
       if (window.Android && Android.setBanner) Android.setBanner(!!on);
     } catch (e) {}
+  }
+
+
+  /* ---------------- adhan alerts (Android build only) ---------------- */
+  var AR_PRAYER = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+  var adhan = LS.get('nour.adhan', { enabled: false, sound: true, preMinutes: 0, prayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true } });
+  var adhanState = { canNotify: true, exactAllowed: true };
+
+  function adhanBridge() {
+    return (window.Android && Android.adhanSet) ? Android : null;
+  }
+
+  function pushAdhan() {
+    LS.set('nour.adhan', adhan);
+    var b = adhanBridge();
+    if (!b) return;
+    try {
+      b.adhanSet(JSON.stringify({
+        enabled: !!adhan.enabled, sound: !!adhan.sound, preMinutes: adhan.preMinutes || 0,
+        prayers: adhan.prayers, lat: state.loc.lat, lng: state.loc.lng,
+        method: state.method, city: state.loc.name
+      }));
+    } catch (e) {}
+  }
+
+  function refreshAdhanState() {
+    var b = adhanBridge();
+    if (!b) return;
+    try {
+      var s = JSON.parse(b.adhanState());
+      adhanState.canNotify = s.canNotify !== false;
+      adhanState.exactAllowed = s.exactAllowed !== false;
+    } catch (e) {}
+  }
+
+  function wireAdhanCard() {
+    refreshAdhanState();
+    var on = document.getElementById('adhan-on');
+    if (on) on.addEventListener('change', function (e) {
+      adhan.enabled = e.target.checked;
+      pushAdhan();
+      var b = adhanBridge();
+      if (adhan.enabled && b) {
+        if (adhanState.canNotify === false) { try { b.adhanRequest('notifications'); } catch (err) {} }
+        if (adhanState.exactAllowed === false) { try { b.adhanRequest('exact'); } catch (err) {} }
+      }
+      render();
+    });
+    var snd = document.getElementById('adhan-sound');
+    if (snd) snd.addEventListener('change', function (e) { adhan.sound = e.target.checked; pushAdhan(); });
+    var pre = document.getElementById('adhan-pre');
+    if (pre) pre.addEventListener('change', function (e) { adhan.preMinutes = parseInt(e.target.value, 10) || 0; pushAdhan(); });
+    var box = document.getElementById('adhan-prayers');
+    if (box) box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-p]');
+      if (!b) return;
+      var k = b.getAttribute('data-p');
+      adhan.prayers[k] = !adhan.prayers[k];
+      pushAdhan();
+      render();
+    });
+    var allow = document.getElementById('adhan-allow');
+    if (allow) allow.addEventListener('click', function () { var b = adhanBridge(); if (b) try { b.adhanRequest('notifications'); } catch (e) {} });
+    var ex = document.getElementById('adhan-exact');
+    if (ex) ex.addEventListener('click', function () { var b = adhanBridge(); if (b) try { b.adhanRequest('exact'); } catch (e) {} });
+    var t = document.getElementById('adhan-test');
+    if (t) t.addEventListener('click', function () { var b = adhanBridge(); if (b) try { b.adhanTest(); } catch (e) {} });
   }
 
   /* ---------------- router ---------------- */
