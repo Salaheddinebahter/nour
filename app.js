@@ -183,7 +183,7 @@
       '<option value="2"' + (state.asr === 2 ? ' selected' : '') + '>الحنفي</option></select></div>' +
       '<div class="settings-row"><span>الموقع</span><button class="btn ghost" id="btn-loc">تغيير</button></div>' +
       '</div>' +
-      '<div class="card tight" id="adhan-card">' +
+      (adhanBridge() ? '<div class="card tight" id="adhan-card">' +
       '<div class="settings-row"><span>تنبيهات الأذان</span>' +
       '<label class="switch"><input type="checkbox" id="adhan-on"' + (adhan.enabled ? ' checked' : '') + '></label></div>' +
       '<div class="settings-row"><span>صوت الأذان</span>' +
@@ -200,7 +200,7 @@
       (adhanState.exactAllowed === false ? '<p class="small muted">التنبيه الدقيق غير مسموح؛ قد يتأخر التنبيه دقائق. <button class="mini-btn" id="adhan-exact">السماح</button></p>' : '') +
       '<p class="small muted">تنبيه محلي على الجهاز فقط، لا يُرسل إلى أي مكان. على بعض الهواتف يلزم السماح بالعمل في الخلفية.</p>' +
       '<button class="mini-btn" id="adhan-test">تجربة التنبيه</button>' +
-      '</div>' +
+      '</div>' : '') +
       '<p class="small muted center">المواقيت محسوبة فلكيًا حسب إحداثيات الموقع. تحقق من مسجدك عند الشك.</p>';
 
     $view.innerHTML = h;
@@ -802,7 +802,7 @@
     $view.innerHTML = '<div class="page-head"><div><h1>حول التطبيق</h1>' +
       '<div class="sub">نور — رفيق المسلم · الإصدار 1.7</div></div></div>' +
       '<div class="card"><div class="owner">' +
-      '<img src="owner.jpg?v=14" alt="صاحب التطبيق">' +
+      '<img src="owner.jpg?v=15" alt="صاحب التطبيق">' +
       '<div><div style="font-size:17px;font-weight:700">صلاح الدين بحتر</div>' +
       '<div class="small muted" style="margin-top:4px">صاحب هذا التطبيق. صُنع خصيصًا له.</div></div></div></div>' +
       '<div class="card"><h3 style="margin-bottom:10px">مصادر المحتوى</h3>' +
